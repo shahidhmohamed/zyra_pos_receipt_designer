@@ -1,0 +1,417 @@
+.vsc_root {
+  // FIX: Force the root to stay fixed to the viewport so the keyboard can't move it
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  background: #1e1e1e;
+  color: #cccccc;
+  font-family: "Segoe UI", sans-serif;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+
+  .vsc_header {
+    height: 35px;
+    background: #323233;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    font-size: 12px;
+    border-bottom: 1px solid #2b2b2b;
+    flex-shrink: 0;
+
+    .vsc_btn_primary {
+      background: #007acc;
+      color: white;
+      border: none;
+      padding: 3px 12px;
+      cursor: pointer;
+      &:hover {
+        background: #0062a3;
+      }
+    }
+  }
+
+  .vsc_main {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* Activity Bar */
+  .vsc_activity_bar {
+    width: 50px;
+    background: #333333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 10px;
+    flex-shrink: 0;
+
+    .act_icon {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #858585;
+      cursor: pointer;
+      &.active {
+        color: white;
+        border-left: 2px solid white;
+      }
+      &:hover {
+        color: white;
+      }
+    }
+  }
+
+  /* Sidebar */
+  .vsc_sidebar {
+    width: 260px;
+    background: #252526;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #2b2b2b;
+    flex-shrink: 0;
+
+    .pane_label {
+      padding: 10px 20px;
+      font-size: 11px;
+      color: #888;
+      font-weight: bold;
+    }
+    .file_item {
+      padding: 5px 20px;
+      font-size: 13px;
+      cursor: pointer;
+      &:hover {
+        background: #2a2d2e;
+      }
+    }
+
+    .ai_input_box {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      textarea {
+        background: #3c3c3c;
+        border: 1px solid #3c3c3c;
+        color: white;
+        padding: 10px;
+        height: 120px;
+        resize: none;
+        font-size: 13px;
+        outline: none;
+        &:focus {
+          border: 1px solid #007acc;
+        }
+      }
+      button {
+        background: #0e639c;
+        color: white;
+        border: none;
+        padding: 8px;
+        cursor: pointer;
+      }
+    }
+
+    .logo_grid {
+      padding: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      .logo_card {
+        background: #333;
+        padding: 10px;
+        cursor: pointer;
+        img {
+          width: 100%;
+          height: 40px;
+          object-fit: contain;
+        }
+        &:hover {
+          outline: 1px solid #007acc;
+        }
+      }
+    }
+  }
+
+  /* Workspace */
+  .vsc_workspace {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    overflow: hidden;
+  }
+
+  .editor_pane {
+    display: flex;
+    flex-direction: column;
+    background: #1e1e1e;
+    overflow: hidden;
+
+    .tab_strip {
+      height: 35px;
+      background: #252526;
+      display: flex;
+      flex-shrink: 0;
+      .tab {
+        padding: 0 15px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        font-size: 12px;
+        background: #2d2d2d;
+        color: #969696;
+        cursor: pointer;
+        border-right: 1px solid #1e1e1e;
+        &.active {
+          background: #1e1e1e;
+          color: white;
+          border-top: 1px solid #007acc;
+        }
+        .tab_close {
+          font-size: 10px;
+          margin-left: 10px;
+          &:hover {
+            color: #ff5f56;
+          }
+        }
+      }
+    }
+    .breadcrumb_bar {
+      height: 25px;
+      background: #1e1e1e;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 15px;
+      font-size: 11px;
+      color: #888;
+      flex-shrink: 0;
+      .breadcrumb_left {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .breadcrumb_prefix {
+        color: #888;
+      }
+      .template_name_input {
+        background: transparent;
+        border: none;
+        color: #ccc;
+        font-size: 11px;
+        padding: 0;
+        outline: none;
+        min-width: 120px;
+      }
+      .vsc_btn_ghost {
+        background: transparent;
+        border: none;
+        color: #888;
+        cursor: pointer;
+        &:hover {
+          color: white;
+        }
+      }
+    }
+  }
+
+  /* --- THE EDITOR FIXES --- */
+  .vsc_editor_container {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+    background: #1e1e1e;
+    border-top: 1px solid #2b2b2b;
+
+    .line_numbers {
+      width: 50px;
+      background: #1e1e1e;
+      color: #858585;
+      text-align: right;
+      padding: 10px 10px 100px 10px; // Extra bottom padding
+      font-family: monospace;
+      font-size: 14px;
+      line-height: 20px;
+      overflow: hidden;
+      border-right: 1px solid #2b2b2b;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .editor_surface {
+      flex: 1;
+      position: relative;
+      background: #1e1e1e;
+      overflow: hidden;
+    }
+
+    .input_layer,
+    .highlight_layer {
+      border: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      padding: 10px 10px 100px 10px; // FIX: Padding-bottom prevents cutting off last lines
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      font-size: 14px;
+      line-height: 20px;
+      white-space: pre;
+      box-sizing: border-box;
+    }
+
+    .input_layer {
+      z-index: 2;
+      background: transparent;
+      color: transparent;
+      caret-color: white;
+      outline: none !important;
+      resize: none;
+      -webkit-text-fill-color: transparent;
+      overflow: auto;
+      display: block;
+      overscroll-behavior: contain;
+
+      scrollbar-width: thin;
+      scrollbar-color: #3f3f3f transparent;
+
+      &:focus {
+        box-shadow: none !important;
+      }
+    }
+    .input_layer::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    .input_layer::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .input_layer::-webkit-scrollbar-thumb {
+      background: #3f3f3f;
+      border-radius: 6px;
+    }
+    .input_layer::-webkit-scrollbar-thumb:hover {
+      background: #5a5a5a;
+    }
+
+    .highlight_layer {
+      z-index: 1;
+      color: #9cdcfe;
+      pointer-events: none;
+      overflow: hidden; // Controlled by JS Scroll
+      background: #1e1e1e;
+    }
+  }
+
+  /* Thermal Preview */
+  .preview_pane {
+    background: #000;
+    border-left: 1px solid #2b2b2b;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    .preview_title {
+      height: 35px;
+      background: #252526;
+      padding: 0 15px;
+      display: flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .preview_stage {
+      flex: 1;
+      overflow: hidden;
+      padding: 40px 20px 150px 20px; // FIX: Large bottom padding so receipt isn't cut
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #0b0b0b;
+      overscroll-behavior: contain;
+    }
+
+    .thermal_paper {
+      width: 300px;
+      background: white;
+      min-height: 500px;
+      padding: 25px;
+      color: black;
+      font-family: monospace;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      flex-shrink: 0;
+    }
+
+    .zoom_ctrl {
+      height: 30px;
+      background: #252526;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      font-size: 12px;
+      flex-shrink: 0;
+      button {
+        background: #333;
+        color: white;
+        border: none;
+        padding: 2px 8px;
+        cursor: pointer;
+        &:hover {
+          background: #444;
+        }
+      }
+    }
+  }
+}
+
+/* Syntax colors... (Keep your existing syntax classes here) */
+.syntax-tag {
+  color: #569cd6;
+}
+.syntax-attr {
+  color: #9cdcfe;
+}
+.syntax-string {
+  color: #ce9178;
+}
+.syntax-comment {
+  color: #6a9955;
+  font-style: italic;
+}
+.syntax-odoo {
+  color: #c586c0;
+  font-weight: bold;
+}
+
+/* Custom Scrollbars */
+.input_layer::-webkit-scrollbar,
+.preview_stage::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.input_layer::-webkit-scrollbar-track,
+.preview_stage::-webkit-scrollbar-track {
+  background: transparent;
+}
+.input_layer::-webkit-scrollbar-thumb,
+.preview_stage::-webkit-scrollbar-thumb {
+  background: #3f3f3f;
+  border-radius: 10px;
+  border: 2px solid #1e1e1e;
+}

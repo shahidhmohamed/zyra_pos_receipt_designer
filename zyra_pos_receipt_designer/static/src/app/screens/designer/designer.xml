@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="zyra_pos_receipt_designer.Designer" owl="1">
+        <div class="vsc_root">
+            <!-- Header Bar -->
+            <header class="vsc_header">
+                <div class="h_left">
+                    <i class="fa fa-th-large me-2" style="color:#007acc;"/>
+                    <span>Zyra Receipt Studio</span>
+                </div>
+                <div class="h_right">
+                    <button class="vsc_btn_primary" t-on-click="this.saveTemplate">Save</button>
+                </div>
+            </header>
+
+            <div class="vsc_main">
+                <!-- Activity Bar (Icons) -->
+                <nav class="vsc_activity_bar">
+                    <div t-att-class="state.sidebarView === 'explorer' ? 'act_icon active' : 'act_icon'" t-on-click="() => state.sidebarView = 'explorer'">
+                        <i class="fa fa-files-o"/>
+                    </div>
+                    <div t-att-class="state.sidebarView === 'ai' ? 'act_icon active' : 'act_icon'" t-on-click="() => state.sidebarView = 'ai'">
+                        <i class="fa fa-terminal"/>
+                    </div>
+                    <div t-att-class="state.sidebarView === 'logos' ? 'act_icon active' : 'act_icon'" t-on-click="() => state.sidebarView = 'logos'">
+                        <i class="fa fa-image"/>
+                    </div>
+                </nav>
+
+                <!-- Sidebar Pane -->
+                <aside class="vsc_sidebar">
+                    <div t-if="state.sidebarView === 'explorer'" class="pane">
+                        <div class="pane_label">EXPLORER</div>
+                        <div class="file_list">
+                            <t t-foreach="state.templates" t-as="tpl" t-key="tpl.id">
+                                <div class="file_item" t-on-click="() => this.openTemplate(tpl)">
+                                    <i class="fa fa-code me-2" style="color:#519aba;"/>
+                                    <t t-esc="tpl.name"/>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                    <div t-if="state.sidebarView === 'ai'" class="pane">
+                        <div class="pane_label">AI ASSISTANT</div>
+                        <div class="ai_input_box">
+                            <textarea t-model="state.aiPrompt" placeholder="Prompt AI..."/>
+                            <button t-on-click="this.generateWithAI" t-att-disabled="state.isAiGenerating">
+                                <t t-if="state.isAiGenerating">Generating...</t>
+                                <t t-else="">Run AI Agent</t>
+                            </button>
+                        </div>
+                    </div>
+                    <div t-if="state.sidebarView === 'logos'" class="pane">
+                        <div class="pane_label">ASSETS</div>
+                        <div class="logo_grid">
+                            <t t-foreach="state.logos" t-as="logo" t-key="logo.id">
+                                <div class="logo_card" t-on-click="() => this.insertLogo(logo)">
+                                    <img t-att-src="'/web/image/zyra.receipt.logo/' + logo.id + '/image'"/>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Workspace Area -->
+                <div class="vsc_workspace">
+                    <div class="editor_pane">
+                        <div class="tab_strip">
+                            <t t-foreach="state.openTabs" t-as="tabId" t-key="tabId">
+                                <div t-att-class="tabId === state.activeTabId ? 'tab active' : 'tab'" t-on-click="() => this.selectTab(tabId)">
+                                    <t t-esc="state.templates.find(t => t.id === tabId).name"/>
+                                    <i class="fa fa-times tab_close" t-on-click="(ev) => this.closeTab(tabId, ev)"/>
+                                </div>
+                            </t>
+                        </div>
+                        <div class="breadcrumb_bar">
+                            <div class="breadcrumb_left">
+                                <span class="breadcrumb_prefix">zyra /</span>
+                                <input class="template_name_input" t-model="state.templateName" placeholder="untitled.xml"/>
+                            </div>
+                            <button class="vsc_btn_ghost" t-on-click="this.formatCode">
+                                <i class="fa fa-align-left"/>
+ Format</button>
+                        </div>
+                        <div class="vsc_editor_container">
+                            <div class="line_numbers" t-ref="lineNumbers">1</div>
+                            <div class="editor_surface">
+                                <pre class="highlight_layer" t-ref="codeHighlight"></pre>
+                                <textarea class="input_layer" t-ref="codeEditor" t-on-input="this.onCodeInput" t-on-scroll="this.syncScroll" spellcheck="false" t-model="state.code"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thermal Preview (Fixed on Right) -->
+                    <div class="preview_pane" t-ref="previewPane">
+                        <div class="preview_title">PREVIEW</div>
+                        <div class="preview_stage">
+                            <div t-att-style="'transform: scale(' + state.zoom + '); transform-origin: top center;'">
+                                <div class="thermal_paper" t-ref="previewContent"/>
+                            </div>
+                        </div>
+                        <div class="zoom_ctrl">
+                            <button t-on-click="() => state.zoom -= 0.1">-</button>
+                            <span>
+                                <t t-esc="Math.round(state.zoom * 100)"/>
+%</span>
+                            <button t-on-click="() => state.zoom += 0.1">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

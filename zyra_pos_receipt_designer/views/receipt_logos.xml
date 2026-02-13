@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+    <record id="view_zyra_receipt_logo_tree" model="ir.ui.view">
+      <field name="name">zyra.receipt.logo.tree</field>
+      <field name="model">zyra.receipt.logo</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="company_id"/>
+          <field name="active"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_zyra_receipt_logo_kanban" model="ir.ui.view">
+      <field name="name">zyra.receipt.logo.kanban</field>
+      <field name="model">zyra.receipt.logo</field>
+      <field name="arch" type="xml">
+        <kanban class="o_kanban_small_column" sample="1">
+          <!-- Ensure these fields are loaded -->
+          <field name="id"/>
+          <field name="name"/>
+          <templates>
+            <t t-name="card">
+              <!-- 
+                        oe_kanban_global_click: Makes the card clickable
+                        d-flex: Centers the logo perfectly
+                        aspect-ratio: 1/1: Keeps the card square
+                    -->
+              <div class="oe_kanban_global_click p-0 border-0 shadow-none d-flex align-items-center justify-content-center" style="aspect-ratio: 1 / 1; background-color: transparent; overflow: hidden;">
+
+                <div class="w-100 h-100 d-flex align-items-center justify-content-center p-2">
+                  <!-- 
+                                Manual URL Construction: /web/image/[model]/[id]/[field]
+                                object-fit: contain: Ensures the logo is never cropped or stretched
+                            -->
+                  <img t-att-src="'/web/image/zyra.receipt.logo/' + record.id.raw_value + '/image'" t-att-alt="record.name.value" style="max-width: 100%; max-height: 100%; object-fit: contain; display: block;"/>
+                </div>
+              </div>
+            </t>
+          </templates>
+        </kanban>
+      </field>
+    </record>
+
+    <record id="view_zyra_receipt_logo_form" model="ir.ui.view">
+      <field name="name">zyra.receipt.logo.form</field>
+      <field name="model">zyra.receipt.logo</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="company_id"/>
+              <field name="active"/>
+              <field name="logo_key" readonly="1"/>
+            </group>
+            <group>
+              <field name="image" widget="image"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_zyra_receipt_logo" model="ir.actions.act_window">
+      <field name="name">Receipt Logos</field>
+      <field name="res_model">zyra.receipt.logo</field>
+      <field name="view_mode">kanban,list,form</field>
+    </record>
+
+    <menuitem id="menu_zyra_receipt_logo" name="Receipt Logos" parent="menu_zyra_pos_receipt_designer_root" action="action_zyra_receipt_logo" sequence="20"/>
+  </data>
+</odoo>

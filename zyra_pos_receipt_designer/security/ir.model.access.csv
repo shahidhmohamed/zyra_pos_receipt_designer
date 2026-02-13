@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_zyra_receipt_template,zyra.receipt.template,model_zyra_receipt_template,base.group_user,1,1,1,1
+access_zyra_receipt_logo,zyra.receipt.logo,model_zyra_receipt_logo,base.group_user,1,1,1,1

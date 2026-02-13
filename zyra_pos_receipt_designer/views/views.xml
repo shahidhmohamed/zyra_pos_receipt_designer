@@ -1,0 +1,69 @@
+<odoo>
+  <data>
+
+    <record id="action_create_design" model="ir.actions.client">
+      <field name="name">Play Ground</field>
+      <field name="tag">zyra_pos_receipt_designer.Designer</field>
+      <field name="target">current</field>
+    </record>
+
+
+    <menuitem id="menu_zyra_pos_receipt_designer_root" name="Zyra Receipt Designer" web_icon="zyra_pos_receipt_designer,static/description/icon.png" sequence="10"/>
+    <menuitem id="menu_zyra_pos_receipt_designer_play_ground" name="Play Ground" parent="menu_zyra_pos_receipt_designer_root" action="action_create_design" sequence="10"/>
+
+    <!-- explicit list view definition -->
+    <!--
+    <record model="ir.ui.view" id="zyra_pos_receipt_designer.list">
+      <field name="name">zyra_pos_receipt_designer list</field>
+      <field name="model">zyra_pos_receipt_designer.zyra_pos_receipt_designer</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </list>
+      </field>
+    </record>
+-->
+
+    <!-- actions opening views on models -->
+    <!--
+    <record model="ir.actions.act_window" id="zyra_pos_receipt_designer.action_window">
+      <field name="name">zyra_pos_receipt_designer window</field>
+      <field name="res_model">zyra_pos_receipt_designer.zyra_pos_receipt_designer</field>
+      <field name="view_mode">list,form</field>
+    </record>
+-->
+
+    <!-- server action to the one above -->
+    <!--
+    <record model="ir.actions.server" id="zyra_pos_receipt_designer.action_server">
+      <field name="name">zyra_pos_receipt_designer server</field>
+      <field name="model_id" ref="model_zyra_pos_receipt_designer_zyra_pos_receipt_designer"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "list,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+    <!--
+    <menuitem name="zyra_pos_receipt_designer" id="zyra_pos_receipt_designer.menu_root"/>
+-->
+    <!-- menu categories -->
+    <!--
+    <menuitem name="Menu 1" id="zyra_pos_receipt_designer.menu_1" parent="zyra_pos_receipt_designer.menu_root"/>
+    <menuitem name="Menu 2" id="zyra_pos_receipt_designer.menu_2" parent="zyra_pos_receipt_designer.menu_root"/>
+-->
+    <!-- actions -->
+    <!--
+    <menuitem name="List" id="zyra_pos_receipt_designer.menu_1_list" parent="zyra_pos_receipt_designer.menu_1" action="zyra_pos_receipt_designer.action_window"/>
+    <menuitem name="Server to list" id="zyra_pos_receipt_designer" parent="zyra_pos_receipt_designer.menu_2" action="zyra_pos_receipt_designer.action_server"/>
+-->
+  </data>
+</odoo>
